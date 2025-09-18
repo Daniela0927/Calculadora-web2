@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CALCULADORA MULTIFUNCIONAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>CALCULADORA MULTIFUNCIONAL</h1>
+
+    <!-- Selector de pestañas -->
+    <div class="tab-selector">
+      <button class="tab-btn active" onclick="openTab('basic')">Básica</button>
+      <button class="tab-btn" onclick="openTab('time')">Tiempo</button>
+      <button class="tab-btn" onclick="openTab('weight')">Peso</button>
+      <button class="tab-btn" onclick="openTab('temp')">Temperatura</button>
+      <button class="tab-btn" onclick="openTab('currency')">Moneda</button>
+    </div>
+
+    <!-- Pestaña Básica (Calculadora Original) -->
+    <div id="basic" class="tab-content active">
+      <input type="number" id="num1-basic" placeholder="Número 1" />
+      <input type="number" id="num2-basic" placeholder="Número 2" />
+      <input type="number" id="num3-basic" placeholder="Número 3 (para ordenar)" />
+
+      <div class="button-row">
+        <button class="btn-convert" onclick="calculateBasic('sumar')">sumar</button>
+        <button class="btn-convert" onclick="calculateBasic('restar')">restar</button>
+      </div>
+      <div class="button-row">
+        <button class="btn-convert" onclick="calculateBasic('multiplicar')">multiplicar</button>
+        <button class="btn-convert" onclick="calculateBasic('dividir')">dividir</button>
+      </div>
+      <div class="button-row">
+        <button class="btn-convert" onclick="calculateBasic('potenciar')">pontenciar</button>
+        <button class="btn-convert" onclick="calculateBasic('ascendente')">ascendente</button>
+      </div>
+      <div class="button-row">
+        <button class="btn-convert" onclick="calculateBasic('descendente')">descendente</button>
+        <button class="btn-clear" onclick="clearBasic()">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Pestaña Tiempo -->
+    <div id="time" class="tab-content">
+      <input type="number" id="time-value" placeholder="Valor a convertir" />
+      <select id="time-from">
+        <option value="segundos">Segundos</option>
+        <option value="minutos">Minutos</option>
+        <option value="horas">Horas</option>
+        <option value="dias">Días</option>
+      </select>
+      <select id="time-to">
+        <option value="segundos">Segundos</option>
+        <option value="minutos">Minutos</option>
+        <option value="horas">Horas</option>
+        <option value="dias">Días</option>
+      </select>
+      <div class="button-row">
+        <button class="btn-convert" onclick="convertTime()">Convertir</button>
+        <button class="btn-clear" onclick="clearTime()">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Pestaña Peso -->
+    <div id="weight" class="tab-content">
+      <input type="number" id="weight-value" placeholder="Valor a convertir" />
+      <select id="weight-from">
+        <option value="kg">Kilogramos (kg)</option>
+        <option value="g">Gramos (g)</option>
+        <option value="lb">Libras (lb)</option>
+        <option value="oz">Onzas (oz)</option>
+      </select>
+      <select id="weight-to">
+        <option value="kg">Kilogramos (kg)</option>
+        <option value="g">Gramos (g)</option>
+        <option value="lb">Libras (lb)</option>
+        <option value="oz">Onzas (oz)</option>
+      </select>
+      <div class="button-row">
+        <button class="btn-convert" onclick="convertWeight()">Convertir</button>
+        <button class="btn-clear" onclick="clearWeight()">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Pestaña Temperatura -->
+    <div id="temp" class="tab-content">
+      <input type="number" id="temp-value" placeholder="Valor a convertir" />
+      <select id="temp-from">
+        <option value="celsius">Celsius (°C)</option>
+        <option value="fahrenheit">Fahrenheit (°F)</option>
+        <option value="kelvin">Kelvin (K)</option>
+      </select>
+      <select id="temp-to">
+        <option value="celsius">Celsius (°C)</option>
+        <option value="fahrenheit">Fahrenheit (°F)</option>
+        <option value="kelvin">Kelvin (K)</option>
+      </select>
+      <div class="button-row">
+        <button class="btn-convert" onclick="convertTemperature()">Convertir</button>
+        <button class="btn-clear" onclick="clearTemp()">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- Pestaña Moneda -->
+    <div id="currency" class="tab-content">
+      <input type="number" id="currency-value" placeholder="Valor a convertir" />
+      <select id="currency-from">
+        <option value="USD">Dólar (USD)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="MXN">Peso Mexicano (MXN)</option>
+        <option value="COP">Peso Colombiano (COP)</option>
+        <option value="PEN">Sol Peruano (PEN)</option>
+      </select>
+      <select id="currency-to">
+        <option value="USD">Dólar (USD)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="MXN">Peso Mexicano (MXN)</option>
+        <option value="COP">Peso Colombiano (COP)</option>
+        <option value="PEN">Sol Peruano (PEN)</option>
+      </select>
+      <div class="button-row">
+        <button class="btn-convert" onclick="convertCurrency()">Convertir</button>
+        <button class="btn-clear" onclick="clearCurrency()">Limpiar</button>
+      </div>
+    </div>
+
+    <div id="result">El resultado es: <span id="output">-</span></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
